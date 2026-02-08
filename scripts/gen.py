@@ -1,3 +1,4 @@
+from random import randint
 import sys
 
 args = sys.argv
@@ -30,7 +31,7 @@ for i in range(1, len(args)):
     else: raise ValueError(f"Invalid argument: {args[i]}")
 
 helps = [
-    "gen.py is a program to generation the random list simulate VNOI stdin.",
+    "gen.py is a script to generation the random list simulate VNOI stdin.",
     "Usage:",
     " <python> gen.py <Options> ...",
     "",
@@ -43,6 +44,12 @@ helps = [
     "",
     "   -l: disable overlap.",
 ]
-
 if Opt.need_help:
     for h in helps: print(h)
+    sys.exit(0)
+
+li: list[int] = []
+
+li = [randint(Opt.mi, Opt.ma) for _ in range(Opt.n)]
+
+print(li)
