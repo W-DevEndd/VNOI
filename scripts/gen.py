@@ -48,8 +48,16 @@ if Opt.need_help:
     for h in helps: print(h)
     sys.exit(0)
 
+if Opt.n < 1: raise ValueError("n mustn't be lower than 1.")
 li: list[int] = []
 
 li = [randint(Opt.mi, Opt.ma) for _ in range(Opt.n)]
 
-print(li)
+sys.stdout.write(str(li[0]))
+if Opt.n > 1:
+    for i in li[1:]:
+        sys.stdout.write(" ")
+        sys.stdout.write(str(i))
+
+sys.stdout.writelines("\n")
+sys.stdout.writelines(str(Opt.n) + "\n")
