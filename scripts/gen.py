@@ -17,15 +17,15 @@ for i in range(1, len(args)):
         if 'h' in opt: Opt.need_help = True
         if 'l' in opt: Opt.allows_overlap = False
 
-        if 'n' in opt:
-            skipped_indexs.append(i + 1)
-            Opt.n = int(args[i + 1])
-        elif 'mi' in opt:
+        if 'min' in opt:
             skipped_indexs.append(i + 1)
             Opt.mi = int(args[i + 1])
-        elif 'ma' in opt:
+        elif 'max' in opt:
             skipped_indexs.append(i + 1)
             Opt.ma = int(args[i + 1])
+        elif 'n' in opt:
+            skipped_indexs.append(i + 1)
+            Opt.n = int(args[i + 1])
 
     elif i in skipped_indexs: continue
     else: raise ValueError(f"Invalid argument: {args[i]}")
@@ -38,9 +38,9 @@ helps = [
     "Options:",
     "   -h: show help and exit program.",
     "",
+    "   -min <int>: minium number allowed in the list.",
+    "   -max <int>: maximun number allowed in the list.",
     "   -n <int>: length of the list.",
-    "   -mi <int>: minium number allowed in the list.",
-    "   -ma <int>: maximun number allowed in the list.",
     "",
     "   -l: disable overlap.",
 ]
@@ -48,16 +48,11 @@ if Opt.need_help:
     for h in helps: print(h)
     sys.exit(0)
 
-if Opt.n < 1: raise ValueError("n mustn't be lower than 1.")
+if Opt.n < 1: raise ValueError("-n mustn't be lower than 1.")
+if Opt.mi > Opt.ma: raise ValueError("-min must be lower then max")
 li: list[int] = []
 
 li = [randint(Opt.mi, Opt.ma) for _ in range(Opt.n)]
 
-sys.stdout.write(str(li[0]))
-if Opt.n > 1:
-    for i in li[1:]:
-        sys.stdout.write(" ")
-        sys.stdout.write(str(i))
-
-sys.stdout.writelines("\n")
 sys.stdout.writelines(str(Opt.n) + "\n")
+sys.stdout.writelines(" ".join(map(str, li)) + "\n")
