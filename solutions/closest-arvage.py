@@ -33,8 +33,5 @@ if closest == -1:
     else:
         closest = end
 
-print(n)
 print(arvg)
-print(nums)
-print(start, end)
 print(nums[closest])
