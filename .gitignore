@@ -1,2 +1,6 @@
-
-.cache
+*
+!*/
+!*.cpp
+!*.inp
+!*.py
+!.gitignore
