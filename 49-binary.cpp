@@ -5,45 +5,33 @@ using namespace std;
 
 void solve() {
     int n, m;
-    vector<int> dp;
     cin >> n >> m;
     cout << n << ' ' << m << '\n';
 
-    vector<string> b(1 << n);
+    string res(n, '0');
 
-    for (int i = 0; i < 1 << n; i++) {
-        dp.push_back(i);
-    }
+    // 0 1 2 4 5 8 9 10 16 17 18 20 21
+    vector<long long> b;
 
-    for (int i : dp) {
-        string bi(n, '0');
-        bool a = true;
-        char prev = '2';
-
-        for (int j = 0; j < n; j++) {
-            bi[n - j - 1] = ((i >> j) & 1) + '0';
-
-            if (prev == '1' && bi[n - j - 1] == '1') {
-                // a = false;
-                // break;
-            }
-
-            prev = bi[n - j - 1];
+    for (long long i = 0; i < (long long)(1) << n; i++) {
+        if ((i & (i << 1)) == 0) {
+            b.push_back(i);
+            cout << i << ' ';
         }
+    }
+    cout << '\n';
 
-        if (!a) continue;
-
-        b[i] = bi;
-        cout << i << ": " << b[i] << '\n';
+    for (int i = 0; i < n; i++) {
+        res[n - 1 - i] = '0' + ((b[m - 1] >> i) & 1);
     }
 
-    cout << b[m - 1];
+    cout << res << '\n';
 }
 
 int main() {
     ios_base::sync_with_stdio(false);
     cin.tie(NULL);
-    freopen("files/48.inp", "r", stdin);
+    freopen("files/49.inp", "r", stdin);
 
     solve();
 
