@@ -4,7 +4,7 @@
 
 using namespace std;
 
-int N, K;
+int N, K, max_biw, max_edge;
 long long res = 0;
 
 long long C[35][35];
@@ -17,27 +17,22 @@ long long get_C(int n, int k) {
     return C[n][k] = get_C(n - 1, k - 1) + get_C(n - 1, k);
 }
 
-void ripper(int n) {
-    int biw = log2(n) + 1;
-    int edge = 1 << (biw - 2);
-
-    for (int i = biw - 1; i >= 0; i--) cout << ((n >> i) & 1) << ' ';
-    cout << '\n';
-    for (int i = biw - 1; i >= 0; i--) cout << ((edge >> i) & 1) << ' ';
-    cout << '\n';
-
-    if ((n >> 1) == edge) res += get_C(biw - 2, K);
-    else {
-        ripper(edge);
-        ripper(n - edge);
-    }
-}
-
 void solve() {
     cin >> N >> K;
-    cout << N << ' ' << K << '\n';
+    // cout << N << ' ' << K << '\n';
 
-    ripper(N);
+    max_biw = log2(N) + 1;
+    max_edge = 1 << (max_biw - 1);
+    // cout << max_biw << '\n';
+    // cout << max_edge << '\n';
+
+    for (int i = K + 1; i < max_biw; i++) {
+        res += get_C(i - 1, K);
+    }
+
+    for (long long i = max_edge; i <= N; i++) {
+        res += (max_biw - __builtin_popcountll(i) == K);
+    }
 
     cout << res << '\n';
 }
