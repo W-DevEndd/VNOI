@@ -7,7 +7,7 @@ using namespace std;
 void solve() {
     int n, res = 0;
     cin >> n;
-    cout << n << '\n';
+    // cout << n << '\n';
     if (n <= 0) {
         cout << res << '\n';
         return;
@@ -17,9 +17,9 @@ void solve() {
     for (int i = 0; i < n; i++) {
         for (int j = 0; j < n; j++) {
             cin >> a[i][j];
-            cout << a[i][j] << ' ';
+            // cout << a[i][j] << ' ';
         }
-        cout << '\n';
+        // cout << '\n';
     }
 
     int num_states = 1 << n;
@@ -39,8 +39,10 @@ void solve() {
         }
     }
 
-    for (int foo : dp) cout << foo << ' ';
-    cout << '\n';
+    // for (int foo : dp) cout << foo << ' ';
+    // cout << '\n';
+
+    cout << dp[num_states - 1] << '\n';
 }
 
 int main() {
