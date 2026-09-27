@@ -4,3 +4,5 @@
 !*.inp
 !*.py
 !.gitignore
+.ccls-cache
+.vscode
