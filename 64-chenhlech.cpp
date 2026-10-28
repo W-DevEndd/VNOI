@@ -30,8 +30,13 @@ void solve() {
     //     cout << '\n';
     // }
 
-    cout << counts.begin()->first << '\n';
-    for (int i : counts.begin()->second) {
+    int maxd = counts.begin()->first;
+    for (auto foo : counts) {
+        if (foo.second.size() > counts[maxd].size()) maxd = foo.first;
+    }
+
+    cout << maxd << '\n';
+    for (int i : counts[maxd]) {
         cout << a[i].first << ' ' << a[i].second << '\n';
     }
 }
