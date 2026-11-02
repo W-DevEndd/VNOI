@@ -4,35 +4,51 @@
 
 using namespace std;
 
+struct Prj {
+    long long a, b;
+    // int id;
+};
+
+int cmp(const Prj &x, const Prj &y) {
+    bool xp = (x.b >= x.a);
+    bool yp = (x.b >= x.a);
+
+    if (xp != yp) return xp > yp;
+
+    return x.b > y.b;
+}
+
 void solve() {
     int n;
     cin >> n;
-    cout << n << '\n';
+    // cout << n << '\n';
 
-    vector<int> a(n);
+    vector<Prj> p(n);
 
-    int x;
+    // for (int i = 0; i < n; i++) p[i].id = i + 1;
+    for (int i = 0; i < n; i++) cin >> p[i].a;
+    for (int i = 0; i < n; i++) cin >> p[i].b;
+
+    sort(p.begin(), p.end(), cmp);
+    
+    // for (auto foo : p) cout << foo.id << ": " << foo.a << ' ' << foo.b << '\n';
+
+    long long curr = 0;
+    long long res = 0;
+
+    // cout << '\n';
     for (int i = 0; i < n; i++) {
-        cin >> x;
-        a[i] = -x;
-    }
-    for (int i = 0; i < n; i++) {
-        cin >> x;
-        a[i] += x;
-    }
+        if (curr < p[i].a) {
+            long long need = p[i].a - curr;
+            res += need;
+            curr += need;
+        }
+        curr += (p[i].b - p[i].a);
 
-
-    sort(a.rbegin(), a.rend());
-
-    for (int foo : a) cout << foo << '\n';
-
-    int curr = 0;
-
-    for (int i = 0; i < n; i++) {
-        curr += a[i];
+        // cout << curr << ' ' << res << '\n';
     }
 
-    cout << max(0, -curr) << '\n';
+    cout << res << '\n';
 }
 
 int main() {
