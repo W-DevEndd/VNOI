@@ -1,32 +1,62 @@
-#include <chrono>
 #include <iostream>
-#include <vector>
-#include <map>
-#include <algorithm>
+#include <unordered_map>
+#include <unordered_set>
 
 using namespace std;
 
 void solve() {
-    int n, m;
+    int n, m, res = 0;
     cin >> n >> m;
-    cout << n << ' ' << m << '\n';
+    // cout << n << ' ' << m << '\n';
 
-    map<int, vector<int>> w;
-    map<pair<int, int>, bool> mem;
+    unordered_map<int, unordered_map<int, bool>> reach;
+    unordered_set<int> nodes;
+    unordered_map<int, bool> visited;
 
-    pair<int, int> p;
+    int u,v;
     for (int i = 0; i < m; i++) {
-        cin >> p.first >> p.second;
-        w[p.first].push_back(p.second);
-        mem[p] = false;
+        cin >> u >> v;
+
+        reach[u][u] = true;
+        reach[v][v] = true;
+        reach[u][v] = true;
+
+        nodes.insert(u);
+        nodes.insert(v);
     }
 
-    for (auto bar : w) {
-        cout << bar.first << ": ";
-        for (int foo : bar.second) cout << foo << ' ';
-        cout << '\n';
+    // for (auto foo : nodes) cout << foo << ' ';
+    // cout << '\n';
+
+    for (int k : nodes) {
+        for (int i : nodes) {
+            if (!reach[i][k]) continue;
+            for (int j : nodes) {
+                if (reach[k][j])
+                    reach[i][j] = true;
+            }
+        }
     }
-    for (auto foo : mem) cout << foo.first.first << "->" << foo.first.second << ": " << foo.second << '\n';
+
+    // for (auto bar : reach) {
+    //     for (auto foo : bar.second)
+    //         cout << bar.first << '~' << foo.first << ": " << foo.second << '\n';
+    // }
+
+    for (int i : nodes) {
+        if (!visited[i]) {
+            res++;
+            visited[i] = true;
+
+            for (int j : nodes) {
+                if (!visited[j] && reach[i][j] && reach[j][i])
+                    visited[j] = true;
+            }
+        }
+    }
+
+    // for (auto const &[foo, bar] : visited) cout << foo << ' ' << bar << '\n';
+    cout << res << '\n';
 }
 
 
@@ -34,7 +64,7 @@ int main() {
     ios_base::sync_with_stdio(false);
     cin.tie(NULL);
 
-    freopen("./files/66.inp", "r", stdin);
+    freopen("./files/67.inp", "r", stdin);
 
     solve();
 
