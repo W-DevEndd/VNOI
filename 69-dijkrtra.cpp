@@ -1,3 +1,4 @@
+#include <cstdio>
 #include <iostream>
 #include <vector>
 #include <queue>
@@ -70,6 +71,8 @@ void printPath(int s, int t, const vector<int>& parent) {
 }
 
 int main() {
+    freopen("./files/69.inp", "r", stdin);
+    freopen("./files/69.out", "w", stdout);
     ios_base::sync_with_stdio(false);
     cin.tie(NULL);
 
