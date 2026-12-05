@@ -3,6 +3,7 @@
 !*.cpp
 !*.inp
 !*.py
+!GEMINI.md
 !.gitignore
 .ccls-cache
 .vscode
