@@ -26,3 +26,5 @@
 ## Compilation & Testing
 - Compile with optimizations: `g++ -Wall -O2 ./<file>.cpp`
 - Measure performance using `time ./a.out` (or `./a*`).
+- **Environment:** Do not use Google Search in this environment.
+- **OCR Utility:** Use `python3 extract_text.py <image_path>` to quickly extract text from problem screenshots.
